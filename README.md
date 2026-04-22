@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 # 🐾 OpenClaw Finance Assistant
@@ -242,4 +241,3 @@ Most AI finance tools out there require you to upload your portfolio to some ran
 
 This project is licensed under the MIT License - feel free to fork it, break it, fix it, and build your own version.
 
-```
