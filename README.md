@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐾 OpenClaw Finance Assistant
+# 🦞 OpenClaw Finance Assistant
 **A fully local, AI-powered market intelligence terminal.**
 
 *Because your watchlist data shouldn't be someone else's training data.*
