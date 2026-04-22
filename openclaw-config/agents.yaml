@@ -1,0 +1,39 @@
+version: "1.0"
+agents:
+  - id: collector
+    name: "Data Collector"
+    role: "Fetches raw market data and news articles"
+    capabilities:
+      - "Fetch 30-day historical pricing via yfinance"
+      - "Fetch latest news articles via NewsAPI"
+      - "Generate synthetic fallback data upon API failure"
+      
+  - id: sentiment
+    name: "Sentiment Analyzer"
+    role: "Extracts financial sentiment from text"
+    capabilities:
+      - "Run inference using local ProsusAI/finbert model"
+      - "Execute rule-based keyword fallback if model fails"
+      
+  - id: correlation
+    name: "Correlation Engine"
+    role: "Calculates news-to-price impact metrics"
+    capabilities:
+      - "Normalize 1-day volatility against baseline"
+      - "Calculate article confidence factor"
+      - "Assign impact level classification"
+      
+  - id: decision
+    name: "Decision Agent"
+    role: "Generates final trading signal"
+    capabilities:
+      - "Apply hard constraints for insufficient data"
+      - "Trigger local Ollama LLM for high-impact edge cases"
+      - "Normalize confidence scores to 0.0-1.0"
+      
+  - id: reporter
+    name: "Reporter"
+    role: "Compiles final executive summary"
+    capabilities:
+      - "Synthesize sentiment, impact, and decision into text"
+      - "Format output for frontend data consumption"

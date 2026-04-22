@@ -1,0 +1,43 @@
+version: "1.0"
+name: "Financial AI Pipeline"
+description: "Multi-agent workflow to analyze stock sentiment and generate trading signals."
+trigger: "trigger_analysis_api"
+
+steps:
+  - step: 1
+    agent: collector
+    skill: fetch_market_data
+    output_variable: "raw_data"
+    
+  - step: 2
+    agent: sentiment
+    skill: analyze_sentiment
+    input: "raw_data.news"
+    output_variable: "sentiment_result"
+    
+  - step: 3
+    agent: correlation
+    skill: measure_price_impact
+    input:
+      - "raw_data.market"
+      - "sentiment_result"
+    output_variable: "correlation_result"
+    
+  - step: 4
+    agent: decision
+    skill: generate_signal_report
+    input:
+      - "raw_data.ticker"
+      - "sentiment_result"
+      - "correlation_result"
+    output_variable: "decision_result"
+    
+  - step: 5
+    agent: reporter
+    skill: generate_signal_report
+    input:
+      - "raw_data.ticker"
+      - "decision_result"
+      - "correlation_result"
+      - "sentiment_result"
+    output_variable: "final_analysis"

@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #000000; }
+  ::-webkit-scrollbar-thumb { background: #222222; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #333333; }
+  body { background-color: #000000; overflow-x: hidden; }
+  
+  ::selection {
+    background: rgba(220, 38, 38, 0.3);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .grid-terminal {
+    background-image: 
+      linear-gradient(rgba(34, 34, 34, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 34, 34, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
